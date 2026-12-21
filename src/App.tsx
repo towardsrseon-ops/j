@@ -51,6 +51,32 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
+  useEffect(() => {
+    const resetToGoogle = () => {
+      setIsQaOpen(false);
+      setIsAppsOpen(false);
+      setNotice(null);
+      setSubmittedQuery(null);
+      setSearchQuery('');
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden || document.visibilityState === 'hidden') {
+        resetToGoogle();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', resetToGoogle);
+    window.addEventListener('blur', resetToGoogle);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', resetToGoogle);
+      window.removeEventListener('blur', resetToGoogle);
+    };
+  }, []);
+
   const showNotice = (msg: string) => {
     setNotice(msg);
   };

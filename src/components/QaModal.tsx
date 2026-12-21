@@ -27,7 +27,13 @@ export function QaModal({isOpen, onClose}: QaModalProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      setQuery('');
+      setViewMode('all');
+      setActiveIndex(0);
+      setHiddenSolutions({});
+      return;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
